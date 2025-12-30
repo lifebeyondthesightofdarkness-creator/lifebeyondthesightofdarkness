@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podcast Episodes | Life Beyond The Sight of Darkness</title>
+    <meta name="description" content="Listen to episodes of Life Beyond the Sight of Darkness podcast - faith-based content for those navigating vision loss, trauma, and life challenges">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        nav {
+            background-color: #1a1a2e;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a:focus {
+            color: #ffd700;
+            outline: 2px solid #ffd700;
+            outline-offset: 4px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background-color: #fff;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #1a1a2e;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 0.5rem;
+        }
+
+        .podcast-platforms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .platform-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: #1a1a2e;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .platform-btn:hover, .platform-btn:focus {
+            background-color: #ffd700;
+            color: #1a1a2e;
+            transform: translateY(-2px);
+        }
+
+        .episode-grid {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .episode-card {
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #ffd700;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .episode-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .episode-card h3 {
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .episode-number {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .episode-description {
+            color: #666;
+            margin: 1rem 0;
+            font-size: 1.05rem;
+        }
+
+        .episode-date {
+            color: #999;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .audio-player {
+            background-color: #1a1a2e;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .audio-player audio {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .player-title {
+            color: #ffd700;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-episode {
+            background: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+            color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .featured-episode h3 {
+            color: #ffd700;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: #ffd700;
+            color: #1a1a2e;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid #ffd700;
+        }
+
+        .btn:hover, .btn:focus {
+            background-color: transparent;
+            color: #ffd700;
+        }
+
+        footer {
+            background-color: #1a1a2e;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #ffd700;
+            color: #1a1a2e;
+            padding: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <nav role="navigation" aria-label="Main navigation">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 1rem;">
+            <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+                <img src="logo.jpg" alt="Life Beyond The Sight of Darkness Logo" style="height: 60px; width: 60px; border-radius: 50%; margin-right: 1rem; object-fit: cover;">
+                <span style="color: #ffd700; font-weight: bold; font-size: 1.1rem;">Life Beyond The Sight of Darkness</span>
+            </a>
+            <ul style="list-style: none; display: flex; gap: 2rem; margin: 0; padding: 0; flex-wrap: wrap;">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="podcast.html">Podcast</a></li>
+                <li><a href="coaching.html">Coaching</a></li>
+                <li><a href="community.html">Join Community</a></li>
+                <li><a href="booking.html">Book Appointment</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>🎙️ The Podcast</h1>
+        <p>Life Beyond the Sight of Darkness</p>
+        <p style="font-style: italic; margin-top: 1rem;">Real stories. Biblical hope. Practical guidance for life's hardest moments.</p>
+    </header>
+
+    <main id="main-content" class="container">
+        <section>
+            <h2>Listen on Your Favorite Platform</h2>
+            <p style="text-align: center; margin-bottom: 1rem;">Subscribe and never miss an episode</p>
+            <div class="podcast-platforms">
+                <a href="#" class="platform-btn">🎵 Apple Podcasts</a>
+                <a href="#" class="platform-btn">🟢 Spotify</a>
+                <a href="#" class="platform-btn">📻 Google Podcasts</a>
+                <a href="#" class="platform-btn">🔊 Stitcher</a>
+                <a href="#" class="platform-btn">📱 YouTube</a>
+            </div>
+            <p style="text-align: center; font-size: 0.9rem; color: #666; margin-top: 1rem;">
+                <em>Note: Update these links with your actual podcast platform URLs</em>
+            </p>
+        </section>
+
+        <section>
+            <h2>Featured Episode</h2>
+            <div class="featured-episode">
+                <h3>Your Transformation Story</h3>
+                <p>What would happen if you stopped and asked yourself: "What has God done in my life?" In this powerful episode, Robert challenges you to examine your own transformation story and consider the hard questions we often avoid asking God.</p>
+                
+                <div class="audio-player">
+                    <div class="player-title">Listen Now:</div>
+                    <audio controls aria-label="Featured podcast episode player">
+                        <source src="your-audio-file.mp3" type="audio/mpeg">
+                        <p>Your browser does not support the audio element. <a href="your-audio-file.mp3" style="color: #ffd700;">Download the episode here</a>.</p>
+                    </audio>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.9rem;"><em>Note: Replace "your-audio-file.mp3" with your actual audio file URL</em></p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Season 1: Robert's Journey</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Follow Robert's personal story from birth through finding his purpose</p>
+            
+            <div class="episode-grid">
+                <article class="episode-card">
+                    <span class="episode-number">EPISODE 1</span>
+                    <h3>The Beginning: Born Different</h3>
+                    <p class="episode-description">Robert shares his birth story and early diagnosis with ocular albinism and astigmatism. Discover how visual impairment shaped his earliest experiences and his family's journey of understanding.</p>
+                    <p class="episode-date">Season 1, Episode 1</p>
+                    <div class="audio-player">
+                        <audio controls aria-label="Episode 1 audio player">
+                            <source src="episode-1.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </article>
+
+                <article class="episode-card">
+                    <span class="episode-number">EPISODE 2</span>
+                    <h3>Childhood Challenges</h3>
+                    <p class="episode-description">Growing up with visual impairment brings unique challenges. Robert opens up about school struggles, bullying, and learning to navigate a world not designed for his needs.</p>
+                    <p class="episode-date">Season 1, Episode 2</p>
+                    <div class="audio-player">
+                        <audio controls aria-label="Episode 2 audio player">
+                            <source src="episode-2.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </article>
+
+                <article class="episode-card">
+                    <span class="episode-number">EPISODE 3</span>
+                    <h3>Rock Bottom: Homelessness</h3>
+                    <p class="episode-description">Sometimes we have to lose everything to find what truly matters. Robert shares the painful but transformative experience of homelessness and the lessons learned in the darkest valley.</p>
+                    <p class="episode-date">Season 1, Episode 3</p>
+                    <div class="audio-player">
+                        <audio controls aria-label="Episode 3 audio player">
+                            <source src="episode-3.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </article>
+
+                <article class="episode-card">
+                    <span class="episode-number">EPISODE 4</span>
+                    <h3>Heart Surgery: Fighting for Life</h3>
+                    <p class="episode-description">Facing serious heart conditions and emergency surgery forces us to confront our mortality. Hear how medical crisis became a turning point in Robert's faith journey.</p>
+                    <p class="episode-date">Season 1, Episode 4</p>
+                    <div class="audio-player">
+                        <audio controls aria-label="Episode 4 audio player">
+                            <source src="episode-4.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </article>
+
+                <article class="episode-card">
+                    <span class="episode-number">EPISODE 5</span>
+                    <h3>Broken Relationships</h3>
+                    <p class="episode-description">The end of Robert's first marriage and relationship struggles that followed. A raw and honest look at how pain can either destroy us or refine us.</p>
+                    <p class="episode-date">Season 1, Episode 5</p>
+                    <div class="audio-player">
+                        <audio controls aria-label="Episode 5 audio player">
+                            <source src="episode-5.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </article>
+
+                <article class="episode-card">
+                    <span class="episode-number">EPISODE 6</span>
+                    <h3>Meeting Kristina: New Beginnings</h3>
+                    <p class="episode-description">After heartbreak comes hope. Robert shares the beautiful story of meeting Kristina and learning to trust love again. Discover how God can write a better story than we imagined.</p>
+                    <p class="episode-date">Season 1, Episode 6</p>
+                    <div class="audio-player">
+                        <audio controls aria-label="Episode 6 audio player">
+                            <source src="episode-6.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </article>
+
+                <article class="episode-card">
+                    <span class="episode-number">EPISODE 7</span>
+                    <h3>The Carroll Center: Finding Independence</h3>
+                    <p class="episode-description">Robert's experience at The Carroll Center for the Blind's Independent Living Program. Learn how professional training and community support helped build confidence and practical skills.</p>
+                    <p class="episode-date">Season 1, Episode 7</p>
+                    <div class="audio-player">
+                        <audio controls aria-label="Episode 7 audio player">
+                            <source src="episode-7.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </article>
+
+                <article class="episode-card">
+                    <span class="episode-number">EPISODE 8</span>
+                    <h3>Discovering My Calling</h3>
+                    <p class="episode-description">How do we find our purpose? Robert shares the journey of discovering his calling to ministry and life coaching—and how your pain can become your platform.</p>
+                    <p class="episode-date">Season 1, Episode 8</p>
+                    <div class="audio-player">
+                        <audio controls aria-label="Episode 8 audio player">
+                            <source src="episode-8.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </article>
+
+                <article class="episode-card">
+                    <span class="episode-number">EPISODE 9</span>
+                    <h3>Building the Ministry</h3>
+                    <p class="episode-description">From calling to action: the practical steps of launching Life Beyond The Chains coaching and starting the podcast. Learn about turning vision into reality.</p>
+                    <p class="episode-date">Season 1, Episode 9</p>
+                    <div class="audio-player">
+                        <audio controls aria-label="Episode 9 audio player">
+                            <source src="episode-9.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </article>
+
+                <article class="episode-card">
+                    <span class="episode-number">EPISODE 10</span>
+                    <h3>Your Story Matters</h3>
+                    <p class="episode-description">The season finale brings it all together. Robert challenges listeners to see their own story through new eyes and recognize that their testimony can bring hope to others.</p>
+                    <p class="episode-date">Season 1, Episode 10</p>
+                    <div class="audio-player">
+                        <audio controls aria-label="Episode 10 audio player">
+                            <source src="episode-10.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section style="background-color: #1a1a2e; color: #fff; text-align: center;">
+            <h2 style="color: #ffd700; border-bottom-color: #fff;">Want to Go Deeper?</h2>
+            <p>Join our Facebook community to discuss episodes, share your story, and connect with others on the journey.</p>
+            <a href="community.html" class="btn" style="margin-top: 1.5rem;">Join the Community</a>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p><strong>Life Beyond The Sight of Darkness</strong></p>
+        <p>Podcast & Coaching with Robert</p>
+        <p>&copy; 2024 Life Beyond The Chains. All rights reserved.</p>
+        <p style="margin-top: 1rem;">
+            <a href="contact.html" style="color: #ffd700; text-decoration: none;">Contact Us</a> | 
+            <a href="index.html" style="color: #ffd700; text-decoration: none;">Back to Home</a> |
+            <a href="mailto:lifebeyondthesightofdarkness@gmail.com" style="color: #ffd700; text-decoration: none;">Email Us</a>
+        </p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "Homepage"
+        name: "homepage"
+        file: "content/homepage.md"
+        fields:
+          - {label: "Page Title", name: "title", widget: "string"}
+          - {label: "Hero Heading", name: "hero_heading", widget: "string"}
+          - {label: "Hero Subtitle", name: "hero_subtitle", widget: "text"}
+          - {label: "Hero Description", name: "hero_description", widget: "text"}
+          - {label: "About Section - Paragraph 1", name: "about_p1", widget: "text"}
+          - {label: "About Section - Paragraph 2", name: "about_p2", widget: "text"}
+          - {label: "About Section - Paragraph 3", name: "about_p3", widget: "text"}
+          
+      - label: "Contact Information"
+        name: "contact"
+        file: "content/contact.md"
+        fields:
+          - {label: "Email Address", name: "email", widget: "string"}
+          - {label: "Facebook Group URL", name: "facebook_group", widget: "string"}
+          - {label: "Calendly Booking URL", name: "calendly", widget: "string"}
+          
+      - label: "Coaching Page"
+        name: "coaching"
+        file: "content/coaching.md"
+        fields:
+          - {label: "Page Title", name: "title", widget: "string"}
+          - {label: "Introduction Text", name: "intro", widget: "text"}
+          - {label: "Main Description", name: "description", widget: "markdown"}
+          
+      - label: "Community Page"
+        name: "community"
+        file: "content/community.md"
+        fields:
+          - {label: "Page Title", name: "title", widget: "string"}
+          - {label: "Introduction", name: "intro", widget: "text"}
+          - {label: "Community Description", name: "description", widget: "markdown"}
+  
+  - name: "podcast"
+    label: "Podcast Episodes"
+    folder: "content/episodes"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Episode Number", name: "episode_number", widget: "number"}
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Description", name: "description", widget: "text"}
+      - {label: "Audio File URL", name: "audio_url", widget: "string"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Season", name: "season", widget: "number", default: 1}

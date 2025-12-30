@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Coaching Session | Life Beyond The Chains</title>
+    <meta name="description" content="Schedule your faith-based coaching session with Robert. Take the first step toward breakthrough and transformation.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        nav {
+            background-color: #1a1a2e;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a:focus {
+            color: #ffd700;
+            outline: 2px solid #ffd700;
+            outline-offset: 4px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background-color: #fff;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #1a1a2e;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text {
+            font-size: 1.3rem;
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .booking-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .booking-card {
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 4px solid #ffd700;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .booking-card h3 {
+            margin-top: 0;
+            color: #1a1a2e;
+        }
+
+        .booking-card .price {
+            font-size: 2rem;
+            color: #ffd700;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .booking-card ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin: 1.5rem 0;
+        }
+
+        .booking-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .booking-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: #ffd700;
+            color: #1a1a2e;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid #ffd700;
+            margin-top: 1rem;
+        }
+
+        .btn:hover, .btn:focus {
+            background-color: #1a1a2e;
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        .calendar-embed {
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .process-steps {
+            display: grid;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .step {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-left: 4px solid #ffd700;
+            border-radius: 5px;
+        }
+
+        .step-number {
+            background-color: #ffd700;
+            color: #1a1a2e;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+            color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h3 {
+            color: #ffd700;
+        }
+
+        footer {
+            background-color: #1a1a2e;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .booking-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #ffd700;
+            color: #1a1a2e;
+            padding: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <nav role="navigation" aria-label="Main navigation">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 1rem;">
+            <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+                <img src="logo.jpg" alt="Life Beyond The Sight of Darkness Logo" style="height: 60px; width: 60px; border-radius: 50%; margin-right: 1rem; object-fit: cover;">
+                <span style="color: #ffd700; font-weight: bold; font-size: 1.1rem;">Life Beyond The Sight of Darkness</span>
+            </a>
+            <ul style="list-style: none; display: flex; gap: 2rem; margin: 0; padding: 0; flex-wrap: wrap;">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="podcast.html">Podcast</a></li>
+                <li><a href="coaching.html">Coaching</a></li>
+                <li><a href="community.html">Join Community</a></li>
+                <li><a href="booking.html">Book Appointment</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>📅 Book Your Session</h1>
+        <p style="font-style: italic; margin-top: 1rem;">Take the first step toward breakthrough</p>
+    </header>
+
+    <main id="main-content" class="container">
+        <section>
+            <h2>Ready to Start Your Journey?</h2>
+            <p class="intro-text">
+                Your breakthrough begins with a single conversation.
+            </p>
+            
+            <p>Booking a coaching session with Robert is simple. Choose the option that best fits your needs, schedule a time that works for you, and show up ready to be honest about where you are and where you want to go. Every coaching relationship starts with getting to know each other and understanding your unique story.</p>
+
+            <div class="highlight-box">
+                <h3>What Makes Our Coaching Different?</h3>
+                <p style="color: #fff;">Robert brings deep personal experience with trauma, visual impairment, and life challenges combined with biblical wisdom and practical strategies. You're not just getting advice—you're getting guidance from someone who has walked through darkness and found light on the other side.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Choose Your Coaching Option</h2>
+            
+            <div class="booking-options">
+                <div class="booking-card">
+                    <h3>Discovery Session</h3>
+                    <p class="price">Contact</p>
+                    <p><strong>60-minute session</strong></p>
+                    <ul>
+                        <li>Explore if coaching is right for you</li>
+                        <li>Share your story and current challenges</li>
+                        <li>Get initial insights and direction</li>
+                        <li>Discuss next steps</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><em>Perfect for first-time clients</em></p>
+                    <a href="#booking-calendar" class="btn">Schedule Discovery Call</a>
+                </div>
+
+                <div class="booking-card">
+                    <h3>Single Coaching Session</h3>
+                    <p class="price">Contact</p>
+                    <p><strong>60-minute session</strong></p>
+                    <ul>
+                        <li>Address a specific challenge</li>
+                        <li>Get unstuck on one issue</li>
+                        <li>Clarity and action steps</li>
+                        <li>Follow-up support via email</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><em>Great for focused breakthrough</em></p>
+                    <a href="#booking-calendar" class="btn">Book Single Session</a>
+                </div>
+
+                <div class="booking-card">
+                    <h3>Breakthrough Package</h3>
+                    <p class="price">Contact</p>
+                    <p><strong>4-6 sessions over 2-3 months</strong></p>
+                    <ul>
+                        <li>Deep transformation work</li>
+                        <li>Consistent accountability</li>
+                        <li>Comprehensive support</li>
+                        <li>Email support between sessions</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><em>Best value for lasting change</em></p>
+                    <a href="#booking-calendar" class="btn">Start Your Package</a>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 2rem; color: #666;">
+                <strong>Pricing:</strong> Contact us for current rates and scholarship information. We believe everyone deserves access to support, regardless of financial circumstances.
+            </p>
+        </section>
+
+        <section>
+            <h2>How It Works</h2>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <strong>Schedule Your Session</strong>
+                    <p>Use the calendar below to choose a time that works for you. You'll receive an immediate confirmation email with all the details.</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <strong>Complete Intake Form</strong>
+                    <p>Before your first session, you'll fill out a brief intake form sharing your background, current challenges, and what you hope to accomplish through coaching.</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <strong>Prepare for Your Call</strong>
+                    <p>Find a quiet, private space where you can speak openly. Come ready to be honest about your struggles and open to the work of transformation.</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <strong>Join Your Session</strong>
+                    <p>Sessions are conducted via phone or video call (your preference). Robert will create a safe space for you to share, explore, and discover your path forward.</p>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <strong>Take Action</strong>
+                    <p>After each session, you'll leave with clear action steps and resources to move forward. Real transformation happens when you apply what you learn.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking-calendar">
+            <h2>Schedule Your Appointment</h2>
+            
+            <div class="calendar-embed">
+                <div style="text-align: center;">
+                    <p style="font-size: 1.2rem; margin-bottom: 1rem;">📅 <strong>Choose a Time That Works for You</strong></p>
+                    
+                    <!-- Calendly inline widget begin -->
+                    <div class="calendly-inline-widget" data-url="https://calendly.com/lifebeyondthesightofdarkness/30min" style="min-width:320px;height:700px;"></div>
+                    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+                    <!-- Calendly inline widget end -->
+                    
+                    <p style="margin-top: 2rem;">
+                        <strong>Prefer to schedule by email?</strong><br>
+                        <a href="contact.html" class="btn" style="margin-top: 1rem;">Contact Us Directly</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Frequently Asked Questions</h2>
+            
+            <h3>What if I need to reschedule?</h3>
+            <p>Life happens! Please provide at least 24 hours notice if you need to reschedule. You can easily reschedule through the confirmation email you received when booking.</p>
+
+            <h3>Are sessions confidential?</h3>
+            <p>Absolutely. Everything shared in coaching sessions remains confidential (except in cases where there's danger of harm to yourself or others).</p>
+
+            <h3>What if I can't afford coaching right now?</h3>
+            <p>We offer scholarship rates for those experiencing financial hardship. Don't let finances be the barrier to getting the support you need. Contact us to discuss options.</p>
+
+            <h3>Do you offer phone or video sessions?</h3>
+            <p>Yes! We offer both phone and video call options. You choose what makes you most comfortable.</p>
+
+            <h3>What if I'm not sure coaching is right for me?</h3>
+            <p>That's what the discovery session is for! It's a no-pressure conversation to explore whether coaching would be helpful for your situation.</p>
+
+            <h3>How do I prepare for my first session?</h3>
+            <p>Come with an open heart and willingness to be honest about where you are. After booking, you'll receive an intake form that will help you reflect on your goals and challenges before we meet.</p>
+
+            <h3>What's your cancellation policy?</h3>
+            <p>We require 24-hour notice for cancellations. Late cancellations or no-shows may forfeit the session (though we're always willing to work with you if there's an emergency).</p>
+        </section>
+
+        <section style="background-color: #1a1a2e; color: #fff; text-align: center;">
+            <h2 style="color: #ffd700; border: none;">Not Ready to Book Yet?</h2>
+            <p style="color: #fff; margin: 1rem 0;">That's okay! Join our Facebook community or listen to the podcast to learn more about our approach.</p>
+            <div style="margin-top: 1.5rem;">
+                <a href="community.html" class="btn" style="margin: 0.5rem;">Join Community</a>
+                <a href="podcast.html" class="btn" style="margin: 0.5rem;">Listen to Podcast</a>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <p><strong>Life Beyond The Sight of Darkness</strong></p>
+        <p>Podcast & Coaching with Robert</p>
+        <p>&copy; 2024 Life Beyond The Chains. All rights reserved.</p>
+        <p style="margin-top: 1rem;">
+            <a href="contact.html" style="color: #ffd700; text-decoration: none;">Contact Us</a> | 
+            <a href="index.html" style="color: #ffd700; text-decoration: none;">Back to Home</a> |
+            <a href="mailto:lifebeyondthesightofdarkness@gmail.com" style="color: #ffd700; text-decoration: none;">Email Us</a>
+        </p>
+    </footer>
+</body>
+</html>
